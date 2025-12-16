@@ -3,16 +3,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tic_tac_toe_frontend/main.dart';
 
 void main() {
-  testWidgets('App generation message displayed', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Home shows mode selection buttons', (WidgetTester tester) async {
+    await tester.pumpWidget(const TicTacToeApp());
+    await tester.pumpAndSettle();
 
-    expect(find.text('tic_tac_toe_frontend App is being generated...'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Tic Tac Toe'), findsWidgets);
+    expect(find.byIcon(Icons.group), findsOneWidget);
+    expect(find.text('Player vs Player'), findsOneWidget);
+    expect(find.byIcon(Icons.smart_toy_outlined), findsOneWidget);
+    expect(find.text('Player vs Computer'), findsOneWidget);
   });
 
-  testWidgets('App bar has correct title', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Navigate to PvP game screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const TicTacToeApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Player vs Player'));
+    await tester.pumpAndSettle();
 
-    expect(find.text('tic_tac_toe_frontend'), findsOneWidget);
+    expect(find.text('Player vs Player'), findsWidgets);
+    expect(find.textContaining('turn'), findsOneWidget);
   });
 }
